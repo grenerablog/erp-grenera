@@ -31,15 +31,12 @@ function render_remarks_history(frm) {
 
     let html = `
         <div style="
-            max-height:260px;
-            overflow-y:auto;
             padding:14px;
             background:linear-gradient(145deg,#f9fbff,#f1f5ff);
             border:1px solid #e2e8f0;
             border-radius:12px;
             box-shadow:0 4px 10px rgba(0,0,0,0.04);
             font-family:Inter, system-ui, sans-serif;
-            scrollbar-width:thin;
         ">
     `;
 
