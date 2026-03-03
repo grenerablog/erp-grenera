@@ -15,7 +15,7 @@ def validate(doc, method=None):
                 "remarks":remark,
                 "date":date_part,
                 "time":time_part,
-                "user":user
+                "user":frappe.db.get_value("User",user,"full_name")
             })
         doc.custom_remarks = ""
 
