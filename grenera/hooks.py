@@ -165,6 +165,14 @@ doc_events = {
 # 	],
 # }
 
+scheduler_events = {
+	"cron": {
+		"0 8 * * *": [
+			"grenera.grenera.utils.py.email.send_daily_follow_up_emails"
+		]
+	}
+}
+
 # Testing
 # -------
 
@@ -245,4 +253,3 @@ doc_events = {
 # ------------
 # List of apps whose translatable strings should be excluded from this app's translations.
 # ignore_translatable_strings_from = []
-
