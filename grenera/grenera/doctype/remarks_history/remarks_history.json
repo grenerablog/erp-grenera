@@ -32,17 +32,16 @@
   },
   {
    "fieldname": "user",
-   "fieldtype": "Link",
+   "fieldtype": "Data",
    "in_list_view": 1,
-   "label": "User",
-   "options": "User"
+   "label": "User"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "istable": 1,
  "links": [],
- "modified": "2026-02-12 14:29:54.724579",
+ "modified": "2026-03-05 10:52:11.552551",
  "modified_by": "Administrator",
  "module": "Grenera",
  "name": "Remarks History",
