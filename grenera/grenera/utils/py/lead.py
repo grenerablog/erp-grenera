@@ -1,5 +1,5 @@
 import frappe
-from frappe.utils import format_datetime,now,escape_html
+from frappe.utils import format_datetime,now,sanitize_html
 
 def validate(doc, method=None):
     if doc.custom_remarks and doc.custom_remarks.strip(): 
@@ -10,7 +10,7 @@ def validate(doc, method=None):
             time_str = format_datetime(now(), "dd-MM-yyyy HH:mm:ss")
             date_part, time_part = time_str.split(" ")
 
-            remark = escape_html(doc.custom_remarks)
+            remark = sanitize_html(doc.custom_remarks)
             doc.append("custom_remarks_history_table",{
                 "remarks":remark,
                 "date":date_part,
