@@ -141,6 +141,10 @@ doc_events = {
 	"Lead": {
 		"validate":"grenera.grenera.utils.py.lead.validate",
         "before_save":"grenera.grenera.utils.py.lead.before_save"
+	},
+	"ToDo": {
+		"before_insert": "grenera.grenera.utils.py.task.todo_before_insert",
+		"after_insert": "grenera.grenera.utils.py.task.todo_after_insert"
 	}
 }
 
@@ -168,7 +172,8 @@ doc_events = {
 scheduler_events = {
 	"cron": {
 		"0 8 * * *": [
-			"grenera.grenera.utils.py.email.send_daily_follow_up_emails"
+			"grenera.grenera.utils.py.email.send_daily_follow_up_emails",
+			"grenera.grenera.utils.py.task.send_daily_task_reminders"
 		]
 	}
 }
@@ -184,6 +189,11 @@ scheduler_events = {
 # override_whitelisted_methods = {
 # 	"frappe.desk.doctype.event.event.get_events": "grenera.event.get_events"
 # }
+
+override_whitelisted_methods = {
+	"frappe.desk.form.assign_to.add": "grenera.grenera.utils.py.task.assign_to_add",
+	"frappe.desk.form.assign_to.add_multiple": "grenera.grenera.utils.py.task.assign_to_add_multiple",
+}
 #
 # each overriding function accepts a `data` argument;
 # generated from the base implementation of the doctype dashboard,
@@ -206,10 +216,14 @@ scheduler_events = {
 # before_request = ["grenera.utils.before_request"]
 # after_request = ["grenera.utils.after_request"]
 
+before_request = ["grenera.grenera.utils.py.task.suppress_task_assignment_notification"]
+
 # Job Events
 # ----------
 # before_job = ["grenera.utils.before_job"]
 # after_job = ["grenera.utils.after_job"]
+
+before_job = ["grenera.grenera.utils.py.task.suppress_task_assignment_notification"]
 
 # User Data Protection
 # --------------------
